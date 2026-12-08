@@ -1,0 +1,1242 @@
+% ======================================================================
+%  capitulo.tex -- Teoría Clásica de Campos: principio de acción y
+%                  formalismo hamiltoniano
+%  Insertar en el proyecto con:  \input{capitulo}
+%
+%  Requiere (ya presentes en el apunte):
+%    amsmath, amssymb, amsthm (proof), tikz
+%    entornos del main: definicion, proposicionc, ejemplo, observacion
+%              (todos con título opcional entre corchetes)
+% ======================================================================
+
+% Macros locales (no pisan las del proyecto si ya existen)
+\providecommand{\Lt}{\tilde{\mathcal{L}}}   % densidad lagrangiana L~ (convención de la clase)
+\providecommand{\Lag}{\mathcal{L}}          % densidad lagrangiana con unidades correctas
+\providecommand{\Ham}{\mathcal{H}}          % densidad hamiltoniana
+\providecommand{\Mext}{\mathcal{M}_d}       % espacio externo (espaciotiempo)
+\providecommand{\Mint}{\mathcal{M}_N}       % espacio de los campos (espacio interno)
+
+\chapter{Teoría Clásica de Campos}
+\setcounter{equation}{0}
+
+La derivación de los teoremas de conservación que aparecen en las distintas ramas de la física
+matemática suele hacerse caso a caso, estudiando las ecuaciones de campo particulares de cada teoría.
+Klein, Emmy Noether y Bessel-Hagen mostraron que, cuando las ecuaciones de movimiento se derivan de
+un principio de acción (principio de Hamilton), existe un procedimiento general y sistemático para
+establecer los teoremas de conservación a partir del estudio directo de la integral variacional.
+Como las ecuaciones de la mecánica, del electromagnetismo, de la teoría de Klein--Gordon, etc., se
+derivan de principios variacionales, ese procedimiento es la base más adecuada para estudiar de manera
+sistemática las leyes de conservación.
+
+En este capítulo hacemos una revisión sistemática del principio de acción para campos clásicos:
+fijamos la notación, deducimos las ecuaciones de campo, estudiamos en qué medida la densidad
+lagrangiana es única, cómo se comporta la integral variacional frente a cambios de coordenadas y,
+finalmente, construimos el formalismo hamiltoniano de la teoría de campos.
+
+% ----------------------------------------------------------------------
+\section{La integral variacional}
+% ----------------------------------------------------------------------
+
+\subsection{Espacio externo y espacio de los campos}
+
+Las variables independientes que describen el sistema físico se designan por
+\begin{equation}
+  x^\mu, \qquad \mu = 0,1,2,\dots,d-1,
+  \label{eq:cap10-xmu}
+\end{equation}
+y son las coordenadas de un espaciotiempo generalizado de tipo Minkowski y dimensión $d$.
+
+\begin{definicion}[Espacio externo]
+  El \textbf{espacio externo} o espaciotiempo $\Mext$ es el escenario donde ocurren los procesos físicos,
+  coordenado por (\ref{eq:cap10-xmu}). Puede ser plano o curvo; en ambos casos su métrica $g_{\mu\nu}$ tiene
+  signatura
+  \begin{equation}
+    \mathrm{Signatura}(g_{\mu\nu}) = (-1,1,1,\dots,1).
+    \label{eq:cap10-signatura}
+  \end{equation}
+\end{definicion}
+
+\begin{ejemplo}
+  Si $\Mext$ es plano, la métrica es la de Minkowski,
+  \begin{equation}
+    \eta_{\mu\nu}=\begin{pmatrix}
+      -1 & 0 & 0 & \cdots & 0\\
+       0 & 1 & 0 & \cdots & 0\\
+       0 & 0 & 1 & \cdots & 0\\
+       \vdots & \vdots & \vdots & \ddots & \vdots\\
+       0 & 0 & 0 & \cdots & 1
+    \end{pmatrix}.
+  \end{equation}
+  Para un espacio curvo, como el espaciotiempo de Schwarzschild en las coordenadas $(ct,r,\theta,\varphi)$,
+  \begin{equation}
+    g_{\mu\nu}=\begin{pmatrix}
+      -(1-r_+/r) & 0 & 0 & 0\\
+      0 & \dfrac{1}{1-r_+/r} & 0 & 0\\
+      0 & 0 & r^2 & 0\\
+      0 & 0 & 0 & r^2\sin^2\theta
+    \end{pmatrix},
+  \end{equation}
+  donde $r_+=2GM/c^2$ es el radio de Schwarzschild.
+\end{ejemplo}
+
+Las variables dependientes, o \emph{campos}, se denotan colectivamente por
+\begin{equation}
+  \phi^a, \qquad a=1,2,\dots,N.
+  \label{eq:cap10-campos}
+\end{equation}
+Los campos son entes físicos que habitan en $\Mext$. Algunos ejemplos son:
+\begin{itemize}
+  \item[a)] el campo escalar o de Klein--Gordon, $\phi^a=\phi$, con $a=1$;
+  \item[b)] el campo electromagnético, $\phi^a=A_\mu$, con $a=\mu$;
+  \item[c)] el campo gravitacional, $\phi^a=g_{\mu\nu}$, con $a=\mu\nu$;
+  \item[d)] el espinor de Dirac en $d=4$, $\phi^a=\psi^a$, con $a=1,2,3,4$.
+\end{itemize}
+
+Así como las $x^\mu$ coordenan el espaciotiempo, los campos $\{\phi^a\}_{a=1}^N$ pueden verse como las
+coordenadas de un espacio abstracto de dimensión $N$.
+
+\begin{definicion}[Espacio de los campos]
+  El \textbf{espacio de los campos} o espacio interno $\Mint$ es el espacio formal (abstracto) de dimensión $N$
+  coordenado por $\{\phi^a\}_{a=1}^N$. En cada punto del espaciotiempo $\Mext$ hay una copia de $\Mint$.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}
+  % espacio externo
+  \draw[-{Stealth}] (0,0) -- (0,3.6) node[above] {$x^0$};
+  \draw[-{Stealth}] (0,0) -- (4.2,0) node[right] {$x^2$};
+  \draw[-{Stealth}] (0,0) -- (-1.6,-1.2) node[below left] {$x^1$};
+  % punto y espacio interno
+  \fill (2,1.6) circle (1.5pt);
+  \draw[-{Stealth}, blue!60!black] (2,1.6) -- (2,3.2) node[above] {$\phi^3$};
+  \draw[-{Stealth}, blue!60!black] (2,1.6) -- (3.5,1.6) node[right] {$\phi^2$};
+  \draw[-{Stealth}, blue!60!black] (2,1.6) -- (1.0,0.9) node[below left] {$\phi^1$};
+\end{tikzpicture}
+\end{center}
+
+\begin{observacion}
+  Las dimensiones $d$ de $\Mext$ y $N$ de $\Mint$ no son necesariamente iguales.
+\end{observacion}
+
+\begin{ejemplo}
+  \begin{itemize}
+    \item El campo escalar complejo de Klein--Gordon, $\phi\in\mathbb{C}$, tiene dos componentes
+          $\phi=\phi_1+i\phi_2$ con $\phi_1,\phi_2\in\mathbb{R}$; el espacio de los campos es bidimensional.
+    \item El potencial electromagnético $A_\mu$ tiene cuatro componentes; el espacio de los campos tiene
+          dimensión cuatro.
+    \item El espinor de Dirac $\psi$ tiene cuatro componentes independientes; el espacio interno tiene
+          dimensión cuatro.
+  \end{itemize}
+\end{ejemplo}
+
+La idea de introducir $\Mint$ es aplicar a los campos la misma tecnología matemática que se usa con los
+sistemas coordenados. En particular, como $\{\phi^a\}$ son coordenadas de $\Mint$, se pueden reconfigurar
+mediante un cambio de coordenadas
+\begin{equation}
+  \phi'^a=\phi'^a(\phi^b),
+  \label{eq:cap10-cambio-campos}
+\end{equation}
+que debe ser invertible; por el teorema de la función implícita esto exige
+\begin{equation}
+  \det\!\left(\frac{\partial\phi'^a}{\partial\phi^b}\right)\neq 0.
+  \label{eq:cap10-jacobiano-campos}
+\end{equation}
+Esta transformación en $\Mint$ es independiente de una transformación de coordenadas
+$x'^\mu=x'^\mu(x^\nu)$ en $\Mext$.
+
+\subsection{Funciones de estado e integral variacional}
+
+El propósito general de las ecuaciones de campo es especificar los campos como funciones de las variables
+independientes,
+\begin{equation}
+  \phi^a=\phi^a(x^\mu),
+  \label{eq:cap10-funcion-estado}
+\end{equation}
+sujetas a condiciones iniciales y de borde (problema de Cauchy). Por ello llamaremos a $\{\phi^a\}_{a=1}^N$
+las \textbf{funciones de estado} del sistema. Las derivadas parciales de las funciones de estado respecto de
+las variables independientes se indican con un índice inferior (salvo que se diga lo contrario):
+\begin{equation}
+  \phi^a{}_\mu:=\partial_\mu\phi^a, \qquad \phi^a{}_{\mu\nu}:=\partial_\nu\partial_\mu\phi^a.
+  \label{eq:cap10-notacion-derivadas}
+\end{equation}
+
+La suposición básica del principio de Hamilton es que las ecuaciones diferenciales de campo se obtienen
+aplicando el procedimiento variacional a un funcional de la forma siguiente.
+
+\begin{definicion}[Integral variacional]
+  La \textbf{integral variacional} (o acción) del sistema es
+  \begin{equation}
+    S=\int_{\Mext}\Lt\big(\phi^a,\phi^a{}_\mu,x^\mu\big)\,d^dx,
+    \label{eq:cap10-accion}
+  \end{equation}
+  y el integrando $\Lt(\phi^a,\phi^a{}_\mu,x^\mu)$ se llama \textbf{función densidad lagrangiana}.
+\end{definicion}
+
+Se supone que $\Lt$ depende de las variables independientes, de las funciones de estado y de sus
+\emph{primeras} derivadas parciales; es decir, no contiene derivadas de orden mayor que uno. Esta
+restricción basta para cubrir los casos que aparecen normalmente en la física actual, aunque la teoría
+matemática puede generalizarse a derivadas de cualquier orden.
+
+\subsection{Unidades de la densidad lagrangiana}
+
+Con $\Lt$ definida por (\ref{eq:cap10-accion}), el análisis dimensional da
+\begin{equation}
+  [\Lt]=\frac{M}{L^{d-2}\,T}.
+  \label{eq:cap10-unidades-Lt}
+\end{equation}
+Sin embargo, estas no son las unidades correctas de una densidad lagrangiana. En mecánica clásica la
+acción es
+\begin{equation}
+  S=\int_{t_i}^{t_f}L\,dt, \qquad [L]=\frac{ML^2}{T^2},
+  \label{eq:cap10-accion-mecanica}
+\end{equation}
+es decir, la función lagrangiana $L$ tiene unidades de energía, y se relaciona con la densidad
+lagrangiana $\Lag$ por
+\begin{equation}
+  L=\int_{\Sigma_t}\Lag\,d^{d-1}x,
+  \label{eq:cap10-L-integral}
+\end{equation}
+donde $\Sigma_t$ es la sección espacial a $t=\text{constante}$. De aquí se deduce que las unidades
+correctas de la densidad lagrangiana son
+\begin{equation}
+  [\Lag]=\frac{M}{L^{d-3}\,T^2}.
+  \label{eq:cap10-unidades-Lag}
+\end{equation}
+La razón $[\Lag]/[\Lt]=L/T=[c]$ muestra que $\Lag$ y $\Lt$ difieren por la rapidez de la luz. El origen
+está en el principio de relatividad: el tiempo deja de ser absoluto y pasa a ser una coordenada con el
+mismo estatus que las coordenadas espaciales $\{x^i\}_{i=1}^{d-1}$. Como las coordenadas temporal y espacial
+tienen unidades distintas, se introduce $c$ en la forma
+\begin{equation}
+  t\;\longrightarrow\;x^0=ct,
+  \label{eq:cap10-x0}
+\end{equation}
+para que $x^0$ tenga las mismas unidades que las $x^i$.
+
+\begin{proposicionc}[Relación entre $\Lt$ y $\Lag$]
+  Con $\Mext=I_0\times\Sigma_t$ y $x^0=ct$, se tiene $\Lt=\Lag/c$.
+\end{proposicionc}
+\begin{proof}
+  Reemplazando (\ref{eq:cap10-L-integral}) en (\ref{eq:cap10-accion-mecanica}) y usando $dt=dx^0/c$,
+  \begin{align*}
+    S&=\int_{t_i}^{t_f}\!\int_{\Sigma_t}\Lag\,d^{d-1}x\,dt
+     =\int_{x^0_i}^{x^0_f}\!\int_{\Sigma_t}\Lag\,\frac{dx^0}{c}\,d^{d-1}x\\
+     &=\int_{x^0_i}^{x^0_f}\!\int_{\Sigma_t}\frac{\Lag}{c}\,dx^0\,d^{d-1}x
+     =\int_{\Mext}\frac{\Lag}{c}\,d^dx,
+  \end{align*}
+  que coincide con (\ref{eq:cap10-accion}) si $\Lt=\Lag/c$.
+\end{proof}
+
+\begin{observacion}
+  En lo que sigue usamos $\Lt$ mientras trabajamos de forma covariante. En el formalismo hamiltoniano,
+  donde se separa explícitamente el tiempo, conviene usar la densidad $\Lag=c\,\Lt$, que tiene las unidades
+  correctas.
+\end{observacion}
+
+% ----------------------------------------------------------------------
+\section{Grados de libertad}
+% ----------------------------------------------------------------------
+
+Un campo $\phi^a$ posee $N$ componentes y, en principio, $N$ grados de libertad. Pero los campos son entes
+físicos que se extienden de manera continua por el espaciotiempo: en el punto $x^\mu(P)$ hay $N$ grados de
+libertad $\{\phi^a(x^\mu(P))\}_{a=1}^N$, en el punto $x^\mu(Q)$ otros $N$, y así sucesivamente, de modo
+que en total el campo tiene
+\begin{equation}
+  N\cdot\infty=\infty
+  \label{eq:cap10-infinitos-gdl}
+\end{equation}
+grados de libertad sobre la región de $\Mext$ que cubre. Como las ecuaciones de campo son expresiones
+locales (punto a punto), se definen los grados de libertad \emph{por punto}.
+
+\begin{definicion}[Grados de libertad por punto]
+  El campo (\ref{eq:cap10-campos}) posee $N$ \textbf{grados de libertad por punto} del espaciotiempo $\Mext$.
+\end{definicion}
+
+\begin{ejemplo}
+  \begin{enumerate}
+    \item El campo de Klein--Gordon tiene un grado de libertad por punto si $\phi\in\mathbb{R}$ y dos si
+          $\phi\in\mathbb{C}$, pues $\phi=\phi_1+i\phi_2$.
+    \item El espinor de Dirac $\psi^a=(\psi^1,\psi^2,\psi^3,\psi^4)^T$ es un vector columna $4\times1$ y
+          tiene cuatro grados de libertad por punto.
+    \item El potencial electromagnético $A_\mu$ tiene cuatro componentes, y por lo tanto, en principio,
+          cuatro grados de libertad por punto. Veremos que la simetría de gauge reduce este número.
+  \end{enumerate}
+\end{ejemplo}
+
+La teoría de Maxwell posee una simetría interna: una traslación en el espacio de los potenciales,
+\begin{equation}
+  A'_\mu=A_\mu+\partial_\mu\alpha,
+  \label{eq:cap10-gauge}
+\end{equation}
+donde $\alpha(x^\mu)$ es una función arbitraria de las coordenadas del espaciotiempo. Es la
+\emph{invariancia de gauge}, y por ello la teoría de Maxwell es una \textbf{teoría de gauge}. La simetría
+(\ref{eq:cap10-gauge}) establece que si $A_\mu$ es solución de las ecuaciones del campo electromagnético,
+también lo es $A_\mu+\partial_\mu\alpha$. Como $\alpha$ es arbitraria, existen infinitas soluciones para un
+mismo problema físico; el conjunto de soluciones relacionadas por (\ref{eq:cap10-gauge}) es una
+\emph{clase de equivalencia}.
+
+\begin{observacion}
+  Una teoría de gauge introduce funciones arbitrarias entre sus soluciones, como $\alpha(x^\mu)$ en
+  electromagnetismo. Esta redundancia es un problema: puede haber soluciones muy complejas de las que sea
+  difícil extraer la información física. Por eso se restringen los campos para dejar fuera de la teoría
+  muchas soluciones y quedarse con la más conveniente. Las restricciones que fijan la libertad de gauge
+  se llaman \textbf{fijaciones de gauge}, y pueden ser algebraicas o diferenciales.
+\end{observacion}
+
+\begin{ejemplo}
+  Para el campo electromagnético se introduce el \textbf{gauge de Lorenz},
+  \begin{equation}
+    \partial_\mu A^\mu=0,
+    \label{eq:cap10-gauge-lorenz}
+  \end{equation}
+  que relaciona la derivada temporal del potencial escalar con la divergencia del potencial vectorial.
+  Esta relación permite expresar una de las cuatro componentes de $A_\mu$ en términos de las otras tres:
+  una componente deja de ser independiente y el número de grados de libertad por punto baja a $4-1=3$.
+  Pero (\ref{eq:cap10-gauge-lorenz}) no fija completamente el gauge: sigue siendo posible una
+  transformación (\ref{eq:cap10-gauge}) con $\Box\alpha=0$, que preserva (\ref{eq:cap10-gauge-lorenz}).
+  Esta libertad residual se elimina con una segunda restricción, que fija otra componente de $A_\mu$, y
+  quedan $3-1=2$ grados de libertad por punto.
+\end{ejemplo}
+
+\begin{proposicionc}[Conteo de grados de libertad]
+  En una teoría de gauge con $N$ campos, si se imponen $N'$ fijaciones de gauge (es decir, $N'$
+  restricciones que fijan $N'$ componentes del campo), el número de grados de libertad por punto de $\Mext$
+  es $N-N'$.
+\end{proposicionc}
+
+% ----------------------------------------------------------------------
+\section{La variación funcional de la acción}
+% ----------------------------------------------------------------------
+
+El problema matemático es la dependencia funcional de $S$ respecto de las funciones de estado. Se comienza
+con un cambio de las funciones de estado \emph{sin} cambiar las coordenadas. Esto es análogo a lo que se
+hace en mecánica clásica: se evalúa la acción (\ref{eq:cap10-accion}) en distintas formas funcionales de
+las funciones de estado,
+\begin{equation}
+  \phi^a\to S=\int_{\Mext}\Lt(\phi^a,\phi^a{}_\mu,x^\mu)\,d^dx,\qquad
+  \phi'^a\to S'=\int_{\Mext}\Lt(\phi'^a,\phi'^a{}_\mu,x^\mu)\,d^dx,\qquad\dots
+\end{equation}
+Las funciones de estado son distintas en el volumen de $\Mext$,
+$\phi^a\neq\phi'^a\neq\phi''^a\neq\dots$, pero deben ser iguales en el borde:
+\begin{equation}
+  \phi^a(x^\mu)=\phi'^a(x^\mu)=\phi''^a(x^\mu)=\dots,\qquad x^\mu\in\partial\Mext.
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[-{Stealth}] (0,0) -- (6.2,0) node[right] {$x$};
+  \draw[-{Stealth}] (0,0) -- (0,2.6) node[above] {$\phi^a$};
+  \draw[dashed] (0.8,0) -- (0.8,2.2);
+  \draw[dashed] (5.2,0) -- (5.2,2.2);
+  \node[below] at (0.8,0) {$x_i$};
+  \node[below] at (5.2,0) {$x_f$};
+  \draw[thick] (0.8,0.8) .. controls (2.2,2.0) and (3.8,0.2) .. (5.2,1.0);
+  \node at (3.6,1.55) {$\phi^a$};
+  \draw[thick, red!70!black] (0.8,0.8) .. controls (2.2,1.5) and (3.8,0.7) .. (5.2,1.0);
+  \node[red!70!black] at (3.6,0.55) {$\phi'^a$};
+\end{tikzpicture}
+\end{center}
+
+La funcional (\ref{eq:cap10-accion}) toma valores distintos para distintas funciones de estado. Al igual
+que en mecánica clásica, se introduce un parámetro continuo que parametriza las distintas funciones de
+estado y se efectúa un cambio infinitesimal de su forma funcional, sin cambiar las coordenadas:
+\begin{equation}
+  \begin{aligned}
+    \delta\phi^a(x^\mu)&=\phi'^a(x^\mu)-\phi^a(x^\mu),\\
+    \delta\phi^a{}_\mu(x^\nu)&=\phi'^a{}_\mu(x^\nu)-\phi^a{}_\mu(x^\nu),\\
+    \delta x^\mu&=0.
+  \end{aligned}
+  \label{eq:cap10-variaciones}
+\end{equation}
+El significado matemático de la variación infinitesimal arbitraria se hace más evidente escribiéndola en
+la forma
+\begin{equation}
+  \delta\phi^a=\lambda\,\xi^a(x^\mu),
+  \label{eq:cap10-lambda-xi}
+\end{equation}
+donde $\xi^a(x^\mu)$ es una función vectorial arbitraria en la dirección de $\delta\phi^a$ y $\lambda$
+es un parámetro infinitesimal de primer orden. Los distintos órdenes de infinitesimales se controlan
+expresando los términos como potencias de $\lambda$; con algo de práctica en el cálculo de variaciones es
+fácil seguirles el rastro sin cargar la notación, y siempre pueden reinsertarse cuando haga falta.
+
+Las ecuaciones (\ref{eq:cap10-variaciones}) se reescriben como
+\begin{equation}
+  \phi'^a(x^\mu)=\phi^a(x^\mu)+\delta\phi^a(x^\mu),\qquad
+  \phi'^a{}_\mu(x^\nu)=\phi^a{}_\mu(x^\nu)+\delta\phi^a{}_\mu(x^\nu).
+\end{equation}
+
+\begin{definicion}[Variación funcional de la acción]
+  La \textbf{variación funcional} de $S$ es
+  \begin{equation}
+    \delta S:=S'-S=\int_{\Mext}\Lt(\phi'^a,\phi'^a{}_\mu,x^\mu)\,d^dx-\int_{\Mext}\Lt(\phi^a,\phi^a{}_\mu,x^\mu)\,d^dx.
+    \label{eq:cap10-deltaS-def}
+  \end{equation}
+\end{definicion}
+
+\begin{observacion}
+  De la definición se ve que la \emph{forma funcional del integrando no se altera}: se busca determinar la
+  dependencia de $\Lt$ en sus variables. Este punto será de particular importancia al estudiar el
+  comportamiento de $S$ bajo transformaciones de simetría del sistema.
+\end{observacion}
+
+Expandiendo $\Lt(\phi^a+\delta\phi^a,\phi^a{}_\mu+\delta\phi^a{}_\mu,x^\mu)$ hasta primer orden en
+$\delta\phi^a$ y $\delta\phi^a{}_\mu$ se obtiene
+\begin{equation}
+  \delta S=\int_{\Mext}\left(\frac{\partial\Lt}{\partial\phi^a}\,\delta\phi^a
+    +\frac{\partial\Lt}{\partial\phi^a{}_\mu}\,\delta\phi^a{}_\mu\right)d^dx.
+  \label{eq:cap10-deltaS-1}
+\end{equation}
+Para continuar relacionamos $\delta\phi^a{}_\mu$ con $\delta\phi^a$. De la segunda ecuación de
+(\ref{eq:cap10-variaciones}),
+\begin{equation}
+  \delta\phi^a{}_\mu=\partial_\mu\phi'^a-\partial_\mu\phi^a=\partial_\mu\big(\phi'^a-\phi^a\big)
+  =\partial_\mu\,\delta\phi^a,
+  \label{eq:cap10-delta-conmuta}
+\end{equation}
+es decir, $\delta\partial_\mu=\partial_\mu\delta$: los operadores $\delta$ y $\partial_\mu$ conmutan. Así,
+\begin{equation}
+  \delta S=\int_{\Mext}\left(\frac{\partial\Lt}{\partial\phi^a}\,\delta\phi^a
+    +\frac{\partial\Lt}{\partial\phi^a{}_\mu}\,\partial_\mu\delta\phi^a\right)d^dx.
+  \label{eq:cap10-deltaS-2}
+\end{equation}
+
+\subsection{La derivada parcial total}
+
+En las diferenciaciones anteriores $\Lt$ se ha tratado como función de las variables independientes
+$(x^\mu,\phi^a,\phi^a{}_\mu)$. Conviene ahora introducir la \emph{derivada parcial total} respecto de $x^\mu$,
+que se usa cuando las funciones de estado y sus derivadas se suponen sustituidas como funciones de las
+variables independientes. La denotamos $d/dx^\mu$.
+
+\begin{definicion}[Derivada parcial total]
+  Si $\Lt$ no contiene derivadas de las funciones de estado de orden mayor que uno,
+  \begin{equation}
+    \frac{d\Lt}{dx^\mu}=\frac{\partial\Lt}{\partial x^\mu}
+      +\frac{\partial\Lt}{\partial\phi^a}\,\phi^a{}_\mu
+      +\frac{\partial\Lt}{\partial\phi^a{}_\nu}\,\phi^a{}_{\nu\mu}.
+    \label{eq:cap10-derivada-total}
+  \end{equation}
+  Aquí $\partial\Lt/\partial x^\mu$ es la derivada respecto de la dependencia \emph{explícita} de $\Lt$ en $x^\mu$.
+\end{definicion}
+
+\begin{observacion}
+  La fórmula (\ref{eq:cap10-derivada-total}) es un caso particular de la derivación implícita: si $F$
+  depende de $(x^\mu,f(x^\mu),g(x^\mu))$, entonces
+  \begin{equation}
+    \frac{dF}{dx^\mu}=\frac{\partial F}{\partial x^\mu}+\frac{\partial F}{\partial f}\,\partial_\mu f
+      +\frac{\partial F}{\partial g}\,\partial_\mu g,
+  \end{equation}
+  que es (\ref{eq:cap10-derivada-total}) con $F=\Lt$, $f=\phi^a$ y $g=\phi^a{}_\nu$. Si la función contiene
+  derivadas de orden mayor que uno, hay que agregar términos adicionales. Para funciones que dependen solo de
+  las coordenadas, $F=F(x)$, basta el primer término: $dF/dx^\mu=\partial_\mu F$. En particular,
+  $\delta\phi^a$ es solo función de $x^\mu$ por (\ref{eq:cap10-lambda-xi}), de modo que
+  $d(\delta\phi^a)/dx^\mu=\partial_\mu\delta\phi^a$.
+\end{observacion}
+
+Con esta notación, (\ref{eq:cap10-deltaS-2}) se escribe
+\begin{equation}
+  \delta S=\int_{\Mext}\left(\frac{\partial\Lt}{\partial\phi^a}\,\delta\phi^a
+    +\frac{\partial\Lt}{\partial\phi^a{}_\mu}\,\frac{d\,\delta\phi^a}{dx^\mu}\right)d^dx.
+  \label{eq:cap10-deltaS-3}
+\end{equation}
+
+\begin{definicion}[Derivada funcional]
+  La \textbf{derivada funcional} de $\Lt$ respecto de $\phi^a$ es
+  \begin{equation}
+    \frac{\delta\Lt}{\delta\phi^a}:=\frac{\partial\Lt}{\partial\phi^a}
+      -\frac{d}{dx^\mu}\!\left(\frac{\partial\Lt}{\partial\phi^a{}_\mu}\right).
+    \label{eq:cap10-deriv-funcional}
+  \end{equation}
+\end{definicion}
+
+\begin{proposicionc}[Variación de la acción]
+  La variación de la acción (\ref{eq:cap10-accion}) es
+  \begin{equation}
+    \delta S=\int_{\Mext}\left[\frac{\delta\Lt}{\delta\phi^a}\,\delta\phi^a
+      +\frac{d}{dx^\mu}\!\left(\frac{\partial\Lt}{\partial\phi^a{}_\mu}\,\delta\phi^a\right)\right]d^dx.
+    \label{eq:cap10-deltaS-final}
+  \end{equation}
+\end{proposicionc}
+\begin{proof}
+  Por la regla del producto,
+  \begin{equation*}
+    \frac{d}{dx^\mu}\!\left(\frac{\partial\Lt}{\partial\phi^a{}_\mu}\,\delta\phi^a\right)
+    =\frac{d}{dx^\mu}\!\left(\frac{\partial\Lt}{\partial\phi^a{}_\mu}\right)\delta\phi^a
+    +\frac{\partial\Lt}{\partial\phi^a{}_\mu}\,\frac{d\,\delta\phi^a}{dx^\mu},
+  \end{equation*}
+  de donde
+  \begin{equation}
+    \frac{\partial\Lt}{\partial\phi^a{}_\mu}\,\frac{d\,\delta\phi^a}{dx^\mu}
+    =\frac{d}{dx^\mu}\!\left(\frac{\partial\Lt}{\partial\phi^a{}_\mu}\,\delta\phi^a\right)
+    -\frac{d}{dx^\mu}\!\left(\frac{\partial\Lt}{\partial\phi^a{}_\mu}\right)\delta\phi^a.
+    \label{eq:cap10-por-partes}
+  \end{equation}
+  Introduciendo (\ref{eq:cap10-por-partes}) en (\ref{eq:cap10-deltaS-3}),
+  \begin{align*}
+    \delta S&=\int_{\Mext}\left\{\left[\frac{\partial\Lt}{\partial\phi^a}
+       -\frac{d}{dx^\mu}\!\left(\frac{\partial\Lt}{\partial\phi^a{}_\mu}\right)\right]\delta\phi^a
+       +\frac{d}{dx^\mu}\!\left(\frac{\partial\Lt}{\partial\phi^a{}_\mu}\,\delta\phi^a\right)\right\}d^dx,
+  \end{align*}
+  y el corchete es la derivada funcional (\ref{eq:cap10-deriv-funcional}).
+\end{proof}
+
+% ----------------------------------------------------------------------
+\section{Ecuaciones de campo (principio de Hamilton)}
+% ----------------------------------------------------------------------
+
+Para aplicar los resultados anteriores a un sistema físico asumimos que la densidad lagrangiana $\Lt$
+describe las propiedades del sistema bajo estudio y que las ecuaciones de campo se derivan del principio
+de Hamilton. El segundo término de (\ref{eq:cap10-deltaS-final}) es la divergencia de un vector, por lo
+que, por el teorema de Gauss,
+\begin{equation}
+  \delta S=\int_{\Mext}\frac{\delta\Lt}{\delta\phi^a}\,\delta\phi^a\,d^dx
+    +\oint_{\partial\Mext}\frac{\partial\Lt}{\partial\phi^a{}_\mu}\,\delta\phi^a\,dS_\mu,
+  \label{eq:cap10-deltaS-gauss}
+\end{equation}
+donde $dS_\mu$ es el elemento de superficie sobre el borde $\partial\Mext$. Imponemos la \emph{condición
+de Dirichlet}
+\begin{equation}
+  \delta\phi^a=0\quad\text{sobre }\partial\Mext,
+  \label{eq:cap10-dirichlet}
+\end{equation}
+con lo que el término de borde se anula y
+\begin{equation}
+  \delta S=\int_{\Mext}\frac{\delta\Lt}{\delta\phi^a}\,\delta\phi^a\,d^dx.
+  \label{eq:cap10-deltaS-dirichlet}
+\end{equation}
+
+\begin{proposicionc}[Ecuaciones de campo]
+  El principio de Hamilton exige que (\ref{eq:cap10-deltaS-dirichlet}) se anule para toda región de
+  integración y toda variación $\delta\phi^a$ sujeta a (\ref{eq:cap10-dirichlet}). Esto implica
+  \begin{equation}
+    \frac{\delta\Lt}{\delta\phi^a}=\frac{\partial\Lt}{\partial\phi^a}
+      -\frac{d}{dx^\mu}\!\left(\frac{\partial\Lt}{\partial\phi^a{}_\mu}\right)=0,
+    \qquad a=1,2,\dots,N,
+    \label{eq:cap10-euler-lagrange}
+  \end{equation}
+  que son las \textbf{ecuaciones diferenciales de campo} (ecuaciones de Euler--Lagrange) del sistema.
+\end{proposicionc}
+
+\subsection{Estructura de las ecuaciones de campo}
+
+Las ecuaciones (\ref{eq:cap10-euler-lagrange}) son, en principio, de segundo orden. En efecto, desarrollando
+la derivada total con (\ref{eq:cap10-derivada-total}),
+\begin{equation}
+  \frac{\delta\Lt}{\delta\phi^a}
+  =\frac{\partial\Lt}{\partial\phi^a}-\frac{\partial}{\partial x^\mu}\!\left(\frac{\partial\Lt}{\partial\phi^a{}_\mu}\right)
+   -\frac{\partial^2\Lt}{\partial\phi^b\,\partial\phi^a{}_\mu}\,\phi^b{}_\mu
+   -\frac{\partial^2\Lt}{\partial\phi^b{}_\nu\,\partial\phi^a{}_\mu}\,\phi^b{}_{\mu\nu}.
+  \label{eq:cap10-EL-desarrollada}
+\end{equation}
+Definimos
+\begin{equation}
+  G^{\mu\nu}_{ab}:=\frac{\partial^2\Lt}{\partial\phi^b{}_\nu\,\partial\phi^a{}_\mu},\qquad
+  S^{\mu}_{ab}:=\frac{\partial^2\Lt}{\partial\phi^b\,\partial\phi^a{}_\mu},\qquad
+  V_a:=\frac{\partial\Lt}{\partial\phi^a}-\frac{\partial}{\partial x^\mu}\!\left(\frac{\partial\Lt}{\partial\phi^a{}_\mu}\right),
+\end{equation}
+y (\ref{eq:cap10-EL-desarrollada}) se reescribe como $\delta\Lt/\delta\phi^a=V_a-S^\mu_{ab}\phi^b{}_\mu-G^{\mu\nu}_{ab}\phi^b{}_{\mu\nu}=0$, es decir,
+\begin{equation}
+  G^{\mu\nu}_{ab}\,\phi^b{}_{\mu\nu}=V_a-S^{\mu}_{ab}\,\phi^b{}_\mu.
+  \label{eq:cap10-EL-forma-G}
+\end{equation}
+Si existe un tensor $H^{ab}_{\mu\nu}$ tal que
+\begin{equation}
+  H^{ab}_{\mu\nu}\,G^{\alpha\beta}_{bc}=\delta^a_c\,\delta^\alpha_\mu\,\delta^\beta_\nu,
+  \label{eq:cap10-H-inversa}
+\end{equation}
+se pueden despejar las segundas derivadas,
+\begin{equation}
+  \phi^a{}_{\mu\nu}=H^{ab}_{\mu\nu}\,V_b-H^{ab}_{\mu\nu}\,S^\lambda_{bc}\,\phi^c{}_\lambda,
+  \label{eq:cap10-segundas-derivadas}
+\end{equation}
+que es una ecuación diferencial parcial de segundo orden en forma normal.
+
+\subsection{Ejemplos}
+
+\begin{ejemplo}[Campo escalar]
+  La densidad lagrangiana del campo escalar es
+  \begin{equation}
+    \Lt=-\frac12\,\eta^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi-\frac{m^2c^2}{2\hbar^2}\,\phi^2
+       =-\frac12\,\eta^{\mu\nu}\phi_\mu\phi_\nu-\frac{m^2c^2}{2\hbar^2}\,\phi^2,
+    \label{eq:cap10-L-KG}
+  \end{equation}
+  con $\phi^a=\phi$ y $\phi_\mu=\partial_\mu\phi$. Las derivadas parciales son
+  \begin{equation}
+    \frac{\partial\Lt}{\partial\phi}=-\frac{m^2c^2}{\hbar^2}\,\phi,
+    \qquad
+    \frac{\partial\Lt}{\partial\phi_\mu}=-\frac12\,\eta^{\alpha\beta}\big(\delta^\mu_\alpha\phi_\beta+\phi_\alpha\delta^\mu_\beta\big)
+      =-\eta^{\mu\alpha}\phi_\alpha .
+  \end{equation}
+  La derivada total del segundo resultado es
+  $\dfrac{d}{dx^\mu}\!\big(-\eta^{\mu\alpha}\phi_\alpha\big)=-\eta^{\mu\alpha}\phi_{\alpha\mu}=-\Box\phi$,
+  pues $\eta^{\mu\alpha}$ es constante y $\phi_\alpha$ depende de $x$ solo a través del campo. Entonces
+  \begin{equation}
+    \frac{\delta\Lt}{\delta\phi}=-\frac{m^2c^2}{\hbar^2}\,\phi+\eta^{\mu\nu}\partial_\mu\partial_\nu\phi
+    =\Box\phi-\frac{m^2c^2}{\hbar^2}\,\phi=0,
+  \end{equation}
+  que es la ecuación de Klein--Gordon.
+\end{ejemplo}
+
+\begin{ejemplo}[Campo electromagnético]
+  La densidad lagrangiana del campo electromagnético con fuente es
+  \begin{equation}
+    \Lt_M=-\frac{\epsilon_0}{4c}\,F_{\mu\nu}F^{\mu\nu}-\frac{1}{c^2}\,J^\mu A_\mu .
+    \label{eq:cap10-L-Maxwell}
+  \end{equation}
+  Se identifica $\phi^a=A_\mu$. En este caso \emph{no} usamos la notación (\ref{eq:cap10-notacion-derivadas}),
+  pues el potencial ya tiene un índice covariante y $A_\mu\neq\partial_\mu A$. La derivada funcional toma la
+  forma
+  \begin{equation}
+    \frac{\delta\Lt_M}{\delta A_\mu}=\frac{\partial\Lt_M}{\partial A_\mu}
+      -\frac{d}{dx^\nu}\!\left(\frac{\partial\Lt_M}{\partial(\partial_\nu A_\mu)}\right).
+  \end{equation}
+  Como $F_{\mu\nu}$ solo contiene derivadas de $A_\mu$, el único término que depende de $A_\mu$ es el de la
+  fuente:
+  \begin{equation}
+    \frac{\partial\Lt_M}{\partial A_\mu}=-\frac{1}{c^2}\,J^\alpha\delta^\mu_\alpha=-\frac{1}{c^2}\,J^\mu.
+  \end{equation}
+  Para el otro término, usando $F_{\alpha\beta}=\partial_\alpha A_\beta-\partial_\beta A_\alpha$,
+  \begin{equation}
+    \frac{\partial\big(F_{\alpha\beta}F^{\alpha\beta}\big)}{\partial(\partial_\nu A_\mu)}
+    =2F^{\alpha\beta}\frac{\partial F_{\alpha\beta}}{\partial(\partial_\nu A_\mu)}
+    =2F^{\alpha\beta}\big(\delta^\nu_\alpha\delta^\mu_\beta-\delta^\nu_\beta\delta^\mu_\alpha\big)
+    =2\big(F^{\nu\mu}-F^{\mu\nu}\big)=-4F^{\mu\nu},
+  \end{equation}
+  de modo que
+  \begin{equation}
+    \frac{\partial\Lt_M}{\partial(\partial_\nu A_\mu)}=\frac{\epsilon_0}{c}\,F^{\mu\nu}.
+  \end{equation}
+  La derivada funcional es entonces
+  \begin{equation}
+    \frac{\delta\Lt_M}{\delta A_\mu}=-\frac{1}{c^2}\,J^\mu-\frac{\epsilon_0}{c}\,\partial_\nu F^{\mu\nu}=0,
+    \label{eq:cap10-Maxwell-campo}
+  \end{equation}
+  que son las ecuaciones de Maxwell con fuentes en forma covariante.
+\end{ejemplo}
+
+% ----------------------------------------------------------------------
+\section{Unicidad de la densidad lagrangiana}
+% ----------------------------------------------------------------------
+
+La elección de la densidad lagrangiana que conduce a un determinado conjunto de ecuaciones de campo
+\emph{no} es única. Hay varias transformaciones de $\Lt$ que dejan invariantes las ecuaciones
+(\ref{eq:cap10-euler-lagrange}).
+
+\begin{proposicionc}[Transformación de escala]
+  Sea $\alpha\in\mathbb{K}$ una constante no nula y $\Lt'=\alpha\Lt$. Entonces $\Lt'$ y $\Lt$ conducen a las
+  mismas ecuaciones de campo.
+\end{proposicionc}
+\begin{proof}
+  La derivada funcional es homogénea en $\Lt$:
+  \begin{equation*}
+    \frac{\delta\Lt'}{\delta\phi^a}=\frac{\partial(\alpha\Lt)}{\partial\phi^a}
+      -\frac{d}{dx^\mu}\!\left(\frac{\partial(\alpha\Lt)}{\partial\phi^a{}_\mu}\right)
+    =\alpha\,\frac{\delta\Lt}{\delta\phi^a}=0 .\qedhere
+  \end{equation*}
+\end{proof}
+
+\begin{proposicionc}[Transformación de traslación]
+  Sea $\alpha\in\mathbb{K}$ una constante y $\Lt'=\Lt+\alpha$. Entonces $\Lt'$ y $\Lt$ conducen a las mismas
+  ecuaciones de campo.
+\end{proposicionc}
+\begin{proof}
+  Como $\alpha$ no depende de $\phi^a$ ni de $\phi^a{}_\mu$,
+  $\delta(\Lt+\alpha)/\delta\phi^a=\delta\Lt/\delta\phi^a=0$.
+\end{proof}
+
+Un tipo más general de transformación que deja invariantes las ecuaciones se obtiene así. Sea
+\begin{equation}
+  \Omega^\mu=\Omega^\mu(\phi^a,x^\lambda)
+  \label{eq:cap10-Omega}
+\end{equation}
+una cuadrifunción que depende de las variables independientes y de las funciones de estado, pero \emph{no}
+de sus derivadas parciales. La expresión $d\Omega^\mu/dx^\mu$ tiene la apariencia formal de la divergencia de
+un tensor de orden $(1,0)$, por lo que esta transformación se llama \textbf{transformación de divergencia}.
+
+\begin{proposicionc}
+  Con $\Omega^\mu$ como en (\ref{eq:cap10-Omega}), la divergencia
+  \begin{equation}
+    \Lt=\frac{d\Omega^\mu}{dx^\mu}
+    \label{eq:cap10-divergencia}
+  \end{equation}
+  no proporciona ecuaciones de campo: $\dfrac{\delta}{\delta\phi^a}\!\left[\dfrac{d\Omega^\mu}{dx^\mu}\right]\equiv0$.
+\end{proposicionc}
+\begin{proof}
+  Observemos primero que
+  \begin{equation}
+    \frac{d\Omega^\mu}{dx^\mu}=\partial_\mu\Omega^\mu+\frac{\partial\Omega^\mu}{\partial\phi^b}\,\phi^b{}_\mu .
+    \label{eq:cap10-divOmega}
+  \end{equation}
+  Derivando respecto de $\phi^a$,
+  \begin{align}
+    \frac{\partial}{\partial\phi^a}\!\left[\frac{d\Omega^\mu}{dx^\mu}\right]
+    &=\partial_\mu\!\left(\frac{\partial\Omega^\mu}{\partial\phi^a}\right)
+      +\frac{\partial}{\partial\phi^b}\!\left(\frac{\partial\Omega^\mu}{\partial\phi^a}\right)\phi^b{}_\mu
+    =\frac{d}{dx^\mu}\!\left(\frac{\partial\Omega^\mu}{\partial\phi^a}\right),
+    \label{eq:cap10-dOmega-dphi}
+  \end{align}
+  donde la última igualdad es la regla de la derivada total para una función de $(x^\lambda,\phi^b)$.
+  Derivando ahora respecto de $\phi^a{}_\nu$, y como $\Omega^\mu$ no depende de las derivadas de los campos,
+  \begin{equation}
+    \frac{\partial}{\partial\phi^a{}_\nu}\!\left[\frac{d\Omega^\mu}{dx^\mu}\right]
+    =\frac{\partial\Omega^\mu}{\partial\phi^b}\,\delta^b_a\,\delta^\nu_\mu=\frac{\partial\Omega^\nu}{\partial\phi^a}.
+    \label{eq:cap10-dOmega-dphimu}
+  \end{equation}
+  Reemplazando (\ref{eq:cap10-dOmega-dphi}) y (\ref{eq:cap10-dOmega-dphimu}) en la derivada funcional,
+  \begin{equation*}
+    \frac{\delta}{\delta\phi^a}\!\left[\frac{d\Omega^\mu}{dx^\mu}\right]
+    =\frac{d}{dx^\mu}\!\left(\frac{\partial\Omega^\mu}{\partial\phi^a}\right)
+     -\frac{d}{dx^\nu}\!\left(\frac{\partial\Omega^\nu}{\partial\phi^a}\right)\equiv0 .\qedhere
+  \end{equation*}
+\end{proof}
+
+\begin{observacion}
+  Una constante es un caso particular de divergencia: $\alpha=\dfrac{d}{dx^\mu}\!\left(\dfrac{\alpha\,x^\mu}{d}\right)$,
+  con $\Omega^\mu=\alpha x^\mu/d$. Por lo tanto la transformación de traslación es una transformación de
+  divergencia. Físicamente, la divergencia total aporta a la acción solo un término de borde,
+  $\int_{\Mext}\frac{d\Omega^\mu}{dx^\mu}d^dx=\oint_{\partial\Mext}\Omega^\mu dS_\mu$, que no cambia con
+  variaciones que cumplen (\ref{eq:cap10-dirichlet}).
+\end{observacion}
+
+\begin{proposicionc}
+  Si dos densidades lagrangianas $\Lt_1$ y $\Lt_2$ proporcionan las mismas ecuaciones de campo, entonces
+  (bajo hipótesis adecuadas de regularidad) se relacionan por una transformación de escala y una de
+  divergencia,
+  \begin{equation}
+    \Lt_2=\alpha\,\Lt_1+\frac{d\Omega^\mu}{dx^\mu},\qquad\alpha\neq0.
+    \label{eq:cap10-unicidad}
+  \end{equation}
+\end{proposicionc}
+
+\begin{observacion}
+  En la clase la relación (\ref{eq:cap10-unicidad}) se enunció con $\alpha=1$. Se incluye aquí la constante
+  $\alpha$ porque la transformación de escala deja invariantes las ecuaciones de campo y no es de la forma
+  $\Lt_1+d\Omega^\mu/dx^\mu$. La implicación recíproca (misma ecuación de campo $\Rightarrow$
+  (\ref{eq:cap10-unicidad})) no se demuestra en este capítulo y requiere hipótesis adicionales.
+\end{observacion}
+
+% ----------------------------------------------------------------------
+\section{Invariancia de la integral variacional}
+% ----------------------------------------------------------------------
+
+\subsection{Transformaciones en el espacio de los campos}
+
+Hemos definido dos espacios: el externo $\Mext$ y el de los campos $\Mint$. En $\Mint$ las coordenadas son
+los campos $\{\phi^a\}$ y se pueden redefinir mediante (\ref{eq:cap10-cambio-campos}), con la condición
+(\ref{eq:cap10-jacobiano-campos}). Esta transformación no cambia las coordenadas del espacio externo:
+las $x^\mu$ permanecen invariantes, y por lo tanto $\phi'^a(x^\alpha)=\phi'^a(\phi^b(x^\alpha))$.
+
+Bajo (\ref{eq:cap10-cambio-campos}) la integral variacional pasa a
+\begin{equation}
+  S'=\int_{\Mext}\Lt'\big(\phi'^a,\phi'^a{}_\mu,x^\mu\big)\,d^dx,
+\end{equation}
+y la forma funcional del integrando puede cambiar. Una propiedad esencial de una transformación de
+coordenadas es no alterar el valor numérico de la integral funcional, $S'=S$; entonces
+\begin{equation}
+  \Lt'\big(\phi'^a,\phi'^a{}_\mu,x^\mu\big)=\Lt\big(\phi^a,\phi^a{}_\mu,x^\mu\big).
+  \label{eq:cap10-escalar-campos}
+\end{equation}
+La densidad lagrangiana es un \emph{escalar} bajo la transformación (\ref{eq:cap10-cambio-campos}).
+La ecuación (\ref{eq:cap10-escalar-campos}) define la nueva densidad lagrangiana en las nuevas
+funciones de estado: se despeja $\phi^a(\phi'^b)$ de (\ref{eq:cap10-cambio-campos}) (lo que es posible por
+(\ref{eq:cap10-jacobiano-campos})) y se reemplaza en la densidad antigua,
+\begin{equation}
+  \Lt\big(\phi^a(\phi'^b),\,\partial_\mu\phi^a(\phi'^b),\,x^\mu\big)=\Lt'\big(\phi'^a,\phi'^a{}_\mu,x^\mu\big).
+\end{equation}
+
+\begin{proposicionc}
+  Bajo las transformaciones de coordenadas (\ref{eq:cap10-cambio-campos}) en el espacio de los campos, las
+  ecuaciones de campo (\ref{eq:cap10-euler-lagrange}) cambian a
+  \begin{equation}
+    \frac{\delta\Lt'}{\delta\phi'^a}=\frac{\partial\phi^b}{\partial\phi'^a}\,\frac{\delta\Lt}{\delta\phi^b}.
+    \label{eq:cap10-covarianza-campos}
+  \end{equation}
+  En particular, $\delta\Lt/\delta\phi^b=0$ si y solo si $\delta\Lt'/\delta\phi'^a=0$.
+\end{proposicionc}
+\begin{proof}
+  Como $S'=S$, con variaciones que se anulan en el borde (la transformación es puntual e invertible, luego
+  $\delta\phi'^a=0$ en $\partial\Mext$ si y solo si $\delta\phi^a=0$ allí),
+  \begin{equation*}
+    \int_{\Mext}\frac{\delta\Lt'}{\delta\phi'^a}\,\delta\phi'^a\,d^dx=\delta S'=\delta S
+    =\int_{\Mext}\frac{\delta\Lt}{\delta\phi^b}\,\delta\phi^b\,d^dx .
+  \end{equation*}
+  A primer orden, $\delta\phi^b=\dfrac{\partial\phi^b}{\partial\phi'^a}\,\delta\phi'^a$, de modo que
+  \begin{equation*}
+    \int_{\Mext}\left[\frac{\delta\Lt'}{\delta\phi'^a}-\frac{\partial\phi^b}{\partial\phi'^a}\,\frac{\delta\Lt}{\delta\phi^b}\right]\delta\phi'^a\,d^dx=0 .
+  \end{equation*}
+  Como $\delta\phi'^a$ es arbitraria, el corchete se anula. Por (\ref{eq:cap10-jacobiano-campos}) la matriz
+  $\partial\phi^b/\partial\phi'^a$ es invertible, lo que prueba la última afirmación.
+\end{proof}
+
+\subsection{Transformaciones generales de coordenadas}
+
+Una transformación general de coordenadas en el espaciotiempo involucra un cambio en \emph{ambas} variables,
+las independientes $x^\mu$ y las dependientes $\phi^a$:
+\begin{equation}
+  x'^\mu=f^\mu(x^\nu),\qquad \phi'^a(x'^\mu)=F^a\big(x^\nu,\phi^b(x^\alpha)\big).
+  \label{eq:cap10-transf-general}
+\end{equation}
+Las $x^\mu$ coordenan el espacio físico $\Mext$, donde los campos habitan y evolucionan. Al cambiar las
+variables independientes cambia también la forma de describir las funciones de estado, porque estas se
+escriben en función de aquellas.
+
+Para mantener la invariancia numérica de la integral variacional, $S'=S$, se debe permitir un cambio en la
+forma funcional de la densidad lagrangiana:
+\begin{equation}
+  \int_{\Mext'}\Lt'\big(\phi'^a,\phi'^a{}_{\mu'},x'^\mu\big)\,d^dx'=\int_{\Mext}\Lt\big(\phi^a,\phi^a{}_\mu,x^\mu\big)\,d^dx,
+  \label{eq:cap10-S-igual}
+\end{equation}
+donde
+\begin{equation}
+  \phi'^a{}_{\mu'}=\partial'_\mu\phi'^a=\frac{\partial\phi'^a}{\partial x'^\mu}(x'^\nu)
+\end{equation}
+y $\Mext'$ es el espacio físico descrito por las variables independientes $x'^\mu$. Los elementos de volumen
+se relacionan por
+\begin{equation}
+  d^dx'=\left|\frac{\partial x'}{\partial x}\right|d^dx,
+  \qquad
+  \left|\frac{\partial x'}{\partial x}\right|:=\left|\det\!\left(\frac{\partial x'^\mu}{\partial x^\nu}\right)\right|,
+  \label{eq:cap10-jacobiano-x}
+\end{equation}
+lo que permite volver a integrar en $\Mext$. Introduciendo (\ref{eq:cap10-jacobiano-x}) en
+(\ref{eq:cap10-S-igual}),
+\begin{equation}
+  \Lt'\big(\phi'^a,\phi'^a{}_{\mu'},x'^\mu\big)\left|\frac{\partial x'}{\partial x}\right|
+  =\Lt\big(\phi^a,\phi^a{}_\mu,x^\mu\big).
+  \label{eq:cap10-densidad-escalar}
+\end{equation}
+Esta relación puede entenderse como la definición de $\Lt'$ y justifica llamar a $\Lt$ una
+\textbf{densidad escalar}. En efecto, despejando,
+\begin{equation}
+  \Lt'=\left|\frac{\partial x'}{\partial x}\right|^{-1}\Lt,
+\end{equation}
+así que la densidad lagrangiana es una densidad escalar de peso $w=-1$.
+
+\begin{observacion}
+  En sistemas con covariancia general (teorías de gravitación) aparece el factor $\sqrt{-g}$ dentro de la
+  integral variacional, y la densidad lagrangiana se escribe $\Lt=\ell\sqrt{-g}$, donde $\ell$
+  es una función lagrangiana invariante bajo transformaciones generales de coordenadas. El signo menos se
+  debe a que $g_{\mu\nu}$ es una métrica tipo Minkowski, es decir $\det g_{\mu\nu}<0$. Como
+  $\sqrt{-g'}\,d^dx'=\sqrt{-g}\,d^dx$, el factor $|\partial x'/\partial x|$ no aparece. No todas las
+  densidades lagrangianas contienen $\sqrt{-g}$, pues no siempre es necesario: por ejemplo, la densidad de
+  una partícula de espín $3/2$ contiene el símbolo de Levi-Civita $\epsilon^{\mu\nu\alpha\beta}$ (en $d=4$),
+  que transforma igual que $\sqrt{-g}$.
+\end{observacion}
+
+\subsection{Transformaciones de Lorentz}
+
+Estudiamos la invariancia de Lorentz en $d=4$. Las variables independientes cambian como
+\begin{equation}
+  x'^\mu=\Lambda^\mu{}_\nu\,x^\nu,
+  \label{eq:cap10-lorentz-x}
+\end{equation}
+con $\Lambda^\mu{}_\nu\in SO(3,1)$, el grupo de Lorentz. Las coordenadas internas $\phi^a$ cambian
+porque cambian las coordenadas $x^\mu$ en que se escriben, pero en general de una manera distinta a
+(\ref{eq:cap10-lorentz-x}):
+\begin{equation}
+  \phi'^a=S^a{}_b\,\phi^b,
+  \label{eq:cap10-lorentz-phi}
+\end{equation}
+donde $S^a{}_b$ es una realización (representación) de la transformación de Lorentz.
+
+\begin{ejemplo}
+  \begin{enumerate}
+    \item \emph{Campo de Klein--Gordon.} Es un escalar de Lorentz, $\phi'(x'^\mu)=\phi(x^\nu)$; así
+          $\phi^a=\phi$ y $S^a{}_b=1$.
+    \item \emph{Potencial electromagnético.} $A'_\mu=(\Lambda^{-1})^\nu{}_\mu A_\nu$, de modo que
+          $\phi^a=A_\mu$ y $S^a{}_b=(\Lambda^{-1})^\nu{}_\mu$.
+    \item \emph{Espinor de Dirac.} $\psi'^a=S^a{}_b\,\psi^b$ con $\phi^a=\psi^a$, $a=1,2,3,4$, y
+          \begin{equation}
+            S=\exp\!\left(\tfrac18\,\theta^{\alpha\beta}[\gamma_\alpha,\gamma_\beta]\right),
+          \end{equation}
+          una realización espinorial de la transformación de Lorentz, donde $\{\gamma_\mu\}_{\mu=0}^{3}$ son las
+          matrices de Dirac y $\theta^{\alpha\beta}$ los parámetros de la transformación.
+  \end{enumerate}
+\end{ejemplo}
+
+Bajo una transformación de Lorentz el elemento de volumen es invariante, porque $\det(\Lambda^\mu{}_\nu)=1$;
+así (\ref{eq:cap10-jacobiano-x}) se reduce a
+\begin{equation}
+  d^4x'=d^4x.
+\end{equation}
+Además, las funciones de estado y sus derivadas cambian como
+\begin{equation}
+  \begin{aligned}
+    \phi'^a&=S^a{}_b\,\phi^b,\\
+    \phi'^a{}_{\mu'}&=S^a{}_b\,(\Lambda^{-1})^\nu{}_\mu\,\phi^b{}_\nu,\\
+    \phi'^a{}_{\mu'\nu'}&=S^a{}_b\,(\Lambda^{-1})^\alpha{}_\mu(\Lambda^{-1})^\beta{}_\nu\,\phi^b{}_{\alpha\beta}.
+  \end{aligned}
+  \label{eq:cap10-lorentz-derivadas}
+\end{equation}
+
+\begin{proposicionc}
+  La función densidad lagrangiana $\Lt$ es un escalar de Lorentz:
+  $\Lt'\big(\phi'^a,\phi'^a{}_{\mu'},x'^\mu\big)=\Lt\big(\phi^a,\phi^a{}_\mu,x^\mu\big)$.
+\end{proposicionc}
+\begin{proof}
+  Es (\ref{eq:cap10-densidad-escalar}) con $|\partial x'/\partial x|=|\det\Lambda|=1$.
+\end{proof}
+
+\begin{proposicionc}[Covariancia de las ecuaciones de campo]
+  Bajo una transformación de Lorentz las ecuaciones de campo (\ref{eq:cap10-euler-lagrange}) cambian a
+  \begin{equation}
+    \frac{\delta\Lt'}{\delta\phi'^a}=(S^{-1})^b{}_a\,\frac{\delta\Lt}{\delta\phi^b}.
+    \label{eq:cap10-covarianza-lorentz}
+  \end{equation}
+\end{proposicionc}
+\begin{proof}
+  Como $S'=S$, $d^4x'=d^4x$ y $\delta\phi'^a=S^a{}_b\,\delta\phi^b$ (con variaciones nulas en el borde),
+  \begin{equation*}
+    \int_{\Mext}\frac{\delta\Lt'}{\delta\phi'^a}\,S^a{}_b\,\delta\phi^b\,d^4x
+    =\int_{\Mext}\frac{\delta\Lt}{\delta\phi^b}\,\delta\phi^b\,d^4x .
+  \end{equation*}
+  Como $\delta\phi^b$ es arbitraria, $\dfrac{\delta\Lt'}{\delta\phi'^a}S^a{}_b=\dfrac{\delta\Lt}{\delta\phi^b}$,
+  y multiplicando por $(S^{-1})^b{}_c$ se obtiene (\ref{eq:cap10-covarianza-lorentz}).
+\end{proof}
+
+\begin{observacion}
+  La relación (\ref{eq:cap10-covarianza-lorentz}) dice que las ecuaciones de campo se transforman de manera
+  homogénea: si se cumplen en un sistema de referencia inercial, se cumplen en todos.
+\end{observacion}
+
+% ----------------------------------------------------------------------
+\section{Formalismo hamiltoniano}
+% ----------------------------------------------------------------------
+
+En las secciones anteriores estudiamos el formalismo lagrangiano de la teoría clásica de campos. Ahora
+corresponde el formalismo hamiltoniano. Su importancia radica en que transforma la mecánica clásica en una
+teoría geométrica basada en la energía, y sirve de puente fundamental hacia la física moderna,
+especialmente la mecánica cuántica y la física estadística. Predice exactamente los mismos fenómenos que las
+leyes de Newton o el formalismo lagrangiano, pero su estructura matemática revela simetrías ocultas y
+permite estudiar sistemas complejos. Algunos casos relevantes son:
+\begin{itemize}
+  \item \textbf{Mecánica cuántica.} Por el principio de correspondencia de Dirac, el hamiltoniano $H$ se
+        convierte en el operador hamiltoniano $\hat H$, que representa la energía total y gobierna la
+        evolución temporal mediante la ecuación de Schrödinger. Sin esta formulación, la transición del mundo
+        clásico al cuántico (cuantización canónica) sería mucho más difícil.
+  \item \textbf{Espacio de fases.} Las posiciones $\{q^i\}_{i=1}^n$ y los momentos $\{p_i\}_{i=1}^n$ se tratan como
+        coordenadas independientes en pie de igualdad, y la evolución completa de un sistema dinámico es una
+        única trayectoria en el espacio de fases.
+  \item \textbf{Simplificación matemática y simetrías.} Se reemplazan $n$ ecuaciones de segundo orden por un
+        sistema simétrico de $2n$ ecuaciones de primer orden, y se facilita el uso de transformaciones
+        canónicas para hallar cantidades conservadas.
+  \item \textbf{Mecánica estadística.} El teorema de Liouville, consecuencia directa de las ecuaciones de
+        Hamilton, muestra que el volumen ocupado por un conjunto de estados en el espacio de fases se
+        conserva, lo que sustenta la termodinámica estadística.
+\end{itemize}
+
+Sin embargo, pasar del formalismo lagrangiano al hamiltoniano en relatividad especial (y general) tiene
+complicaciones debido a la invariancia relativista.
+
+\subsection{La partícula libre relativista: un hamiltoniano nulo}
+
+Consideremos el lagrangiano (no es una densidad) de la partícula libre relativista,
+\begin{equation}
+  L=-mc\sqrt{-\eta_{\mu\nu}u^\mu u^\nu},\qquad u^\mu=\frac{dx^\mu}{d\tau},
+  \label{eq:cap10-L-particula}
+\end{equation}
+donde $u^\mu$ es la cuadrivelocidad y $\tau$ el tiempo propio. El cuadrimomentum conjugado de $x^\mu$ es
+\begin{equation}
+  p_\mu=\frac{\partial L}{\partial u^\mu}=\frac{mc\,\eta_{\mu\nu}u^\nu}{\sqrt{-\eta_{\alpha\beta}u^\alpha u^\beta}}.
+  \label{eq:cap10-p-particula}
+\end{equation}
+El paso siguiente sería despejar $u^\mu$ en función de los $p_\mu$. Multiplicando (\ref{eq:cap10-p-particula})
+por $u^\mu$,
+\begin{equation}
+  p_\mu u^\mu=\frac{mc\,\eta_{\mu\nu}u^\mu u^\nu}{\sqrt{-\eta_{\alpha\beta}u^\alpha u^\beta}}
+  =-mc\sqrt{-\eta_{\mu\nu}u^\mu u^\nu}=L,
+\end{equation}
+es decir,
+\begin{equation}
+  p_\mu u^\mu-L=0.
+  \label{eq:cap10-H-cero-previo}
+\end{equation}
+Esta es la definición del hamiltoniano canónico, luego
+\begin{equation}
+  H_{\rm can}=0,
+  \label{eq:cap10-Hcan-cero}
+\end{equation}
+esto es, el generador de la evolución temporal es nulo. Además, elevando (\ref{eq:cap10-p-particula}) al
+cuadrado,
+\begin{equation}
+  p_\mu p^\mu=\frac{m^2c^2\,\eta_{\mu\nu}u^\mu u^\nu}{-\eta_{\alpha\beta}u^\alpha u^\beta}
+  \quad\Longrightarrow\quad p_\mu p^\mu=-m^2c^2 .
+  \label{eq:cap10-cascara}
+\end{equation}
+La expresión (\ref{eq:cap10-cascara}) es una \textbf{ligadura}, llamada \emph{cáscara de masa}
+(\emph{mass shell}): en el espacio de fases define el hiperboloide de dos hojas
+$(p^0)^2-\|\vec p\|^2=m^2c^2$ (la hoja con $p^0>0$ corresponde a partículas físicas).
+
+\begin{observacion}
+  La ligadura
+  \begin{equation}
+    \varphi(p_\mu)=p_\mu p^\mu+m^2c^2=0
+    \label{eq:cap10-ligadura}
+  \end{equation}
+  dice que las componentes del cuadrimomentum no son todas independientes. Su origen físico es la rapidez
+  máxima $v_{\max}=c$, que geométricamente introduce el cono de luz. En el formalismo hamiltoniano las
+  componentes del momentum deberían ser independientes para obtener un hamiltoniano canónico distinto de
+  cero; la ligadura (\ref{eq:cap10-ligadura}) lleva a $H_{\rm can}=0$.
+\end{observacion}
+
+La razón matemática de (\ref{eq:cap10-Hcan-cero}) es que el lagrangiano es una función homogénea de primer
+grado en la cuadrivelocidad:
+\begin{equation}
+  L(\lambda u^\mu)=-mc\sqrt{-\eta_{\mu\nu}(\lambda u^\mu)(\lambda u^\nu)}=\lambda L(u^\mu),
+  \label{eq:cap10-homogeneidad}
+\end{equation}
+y por el teorema de Euler para funciones homogéneas, $u^\mu\,\partial L/\partial u^\mu=L$, que es
+(\ref{eq:cap10-H-cero-previo}).
+
+La razón física es la \textbf{invariancia bajo reparametrización temporal}. A diferencia de la mecánica
+newtoniana, con un tiempo absoluto $t$, en relatividad el tiempo es una coordenada más del
+espaciotiempo. Para describir la trayectoria de una partícula se usa su tiempo propio $\tau$, pero podría
+usarse cualquier otro parámetro monótono $\tilde\tau(\tau)$.
+
+\begin{proposicionc}
+  El principio variacional de la partícula libre relativista es invariante bajo una reparametrización
+  temporal $\tilde\tau(\tau)$ con $d\tilde\tau/d\tau>0$.
+\end{proposicionc}
+\begin{proof}
+  Sea $\tilde u^\mu=dx^\mu/d\tilde\tau=u^\mu\,(d\tau/d\tilde\tau)$. Por la homogeneidad
+  (\ref{eq:cap10-homogeneidad}), con $\lambda=d\tau/d\tilde\tau>0$,
+  \begin{equation*}
+    \tilde S=-mc\int\sqrt{-\eta_{\mu\nu}\tilde u^\mu\tilde u^\nu}\,d\tilde\tau
+    =-mc\int\frac{d\tau}{d\tilde\tau}\sqrt{-\eta_{\mu\nu}u^\mu u^\nu}\;\frac{d\tilde\tau}{d\tau}\,d\tau
+    =-mc\int\sqrt{-\eta_{\mu\nu}u^\mu u^\nu}\,d\tau=S .\qedhere
+  \end{equation*}
+\end{proof}
+
+\begin{observacion}
+  En general, la invariancia de la acción $S=\int L(q,\dot q)\,d\tau$ bajo cambios del parámetro $\tau$
+  exige que $L$ sea homogénea de grado 1 en las velocidades generalizadas $\dot q^\mu=dq^\mu/d\tau$, y por
+  tanto el hamiltoniano canónico es nulo. Que $H_{\rm can}=0$ no significa que el sistema no tenga energía:
+  significa que el hamiltoniano deja de ser el generador de la evolución temporal y pasa a ser una
+  ligadura (restricción) del sistema.
+\end{observacion}
+
+\subsection{Elección de un observador inercial}
+
+Si queremos un hamiltoniano distinto de cero que genere la evolución temporal, debemos eliminar la
+invariancia de reparametrización: dejamos de usar el tiempo propio y elegimos el tiempo $t$ de un observador
+inercial $K$. Entonces
+\begin{equation}
+  S=-mc\int_C\sqrt{c^2(dt)^2-\|d\vec x\|^2}
+   =-mc^2\int_{t_i}^{t_f}\sqrt{1-\frac{v^2}{c^2}}\,dt,
+  \qquad
+  L=-mc^2\sqrt{1-\frac{v^2}{c^2}} .
+  \label{eq:cap10-L-t}
+\end{equation}
+El momentum es
+\begin{equation}
+  p_i=\frac{\partial L}{\partial v^i}=\frac{m\,v_i}{\sqrt{1-v^2/c^2}},
+  \label{eq:cap10-p-t}
+\end{equation}
+y el hamiltoniano canónico es
+\begin{equation}
+  H_{\rm c}=v^ip_i-L=\frac{mc^2}{\sqrt{1-v^2/c^2}}=E,
+  \label{eq:cap10-Hc-E}
+\end{equation}
+la relación de energía relativista de Einstein. Expresado en términos del momentum,
+\begin{equation}
+  H_{\rm c}=\sqrt{m^2c^4+c^2\|\vec p\|^2},
+  \label{eq:cap10-Hc-p}
+\end{equation}
+de modo que $H_{\rm c}$ es la energía relativista y, por lo tanto, la componente temporal del
+cuadrimomentum: $p^0=E/c=H_{\rm c}/c$.
+
+\begin{observacion}
+  Con esta elección se rompe la covariancia de Lorentz \emph{explícita}: el hamiltoniano no es invariante de
+  Lorentz, pues usamos el tiempo de un observador inercial para definir una velocidad, que no es un vector de
+  Lorentz, y con ella un momentum. Sin embargo, la covariancia se mantiene de forma \emph{implícita}, ya que
+  el hamiltoniano es la componente temporal del cuadrimomentum, que sí es un tensor de Lorentz: la
+  información física se transfiere entre observadores inerciales $K$ y $K'$ mediante transformaciones de
+  Lorentz.
+\end{observacion}
+
+Al elegir el tiempo $t$ de $K$, en cada instante queda definida la sección espacial $\Sigma_t$ y el
+espaciotiempo se descompone como $\mathcal{M}_4=I_0\times\Sigma_t$.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[-{Stealth}] (0,0) -- (0,3.3) node[above] {$ct$};
+  \draw[-{Stealth}] (0,0) -- (4.2,0) node[right] {$x^2$};
+  \draw[-{Stealth}] (0,0) -- (-1.5,-1.0) node[below left] {$x^1$};
+  \draw[thick, blue!60!black] (-1.0,1.4) -- (1.0,0.9) -- (3.4,1.2) -- (1.4,1.9) -- cycle;
+  \node[blue!60!black] at (3.7,1.65) {$\Sigma_t$};
+  \draw[-{Stealth}, red!70!black] (1.2,1.4) -- (1.5,2.7) node[above] {$u^\mu$};
+\end{tikzpicture}
+\end{center}
+
+Si se desea describir el sistema desde otro observador inercial, basta realizar una transformación de
+Lorentz. Construyamos ahora el formalismo hamiltoniano en teoría clásica de campos.
+
+% ----------------------------------------------------------------------
+\section{La densidad hamiltoniana}
+% ----------------------------------------------------------------------
+
+Partimos de la acción con las unidades correctas, en términos de la densidad $\Lag=c\,\Lt$
+(sección 10.1.3):
+\begin{equation}
+  S=\int_{t_i}^{t_f}\!\int_{\Sigma_t}\Lag\,d^{d-1}x\,dt=\int_{t_i}^{t_f}L\,dt,
+  \qquad L=\int_{\Sigma_t}\Lag\,d^{d-1}x .
+  \label{eq:cap10-S-t}
+\end{equation}
+Debemos separar de $\phi^a{}_\mu$ la velocidad $\partial\phi^a/\partial t$:
+\begin{equation}
+  \phi^a{}_\mu=\partial_\mu\phi^a=\big(\partial_0\phi^a,\partial_i\phi^a\big)=\left(\frac1c\,\dot\phi^a,\ \phi^a{}_i\right),
+  \qquad \phi^a{}_i:=\partial_i\phi^a,
+  \label{eq:cap10-separacion}
+\end{equation}
+de modo que $\Lag=\Lag\big(\phi^a,\dot\phi^a,\phi^a{}_i,x^\mu\big)$.
+
+\begin{definicion}[Densidad de momentum conjugado]
+  La \textbf{densidad de momentum conjugado} asociada al campo $\phi^a$ es
+  \begin{equation}
+    \pi_a:=\frac{\partial\Lag}{\partial\dot\phi^a}=\frac{\delta\Lag}{\delta\dot\phi^a}.
+    \label{eq:cap10-pi}
+  \end{equation}
+\end{definicion}
+
+Se llama \emph{densidad} de momentum porque $\Lag$ es una densidad. La última expresión,
+$\delta\Lag/\delta\dot\phi^a$, es la definición formal en el cálculo variacional. Sus unidades son
+\begin{equation}
+  [\pi_a]=\left[\frac{\partial\Lag}{\partial\dot\phi^a}\right]=\frac{M\,L^{3-d}\,T^{-1}}{[\phi^a]},
+\end{equation}
+que dependen de las unidades de $\phi^a$. En general
+\begin{equation}
+  \pi_a=\pi_a\big(\phi^b,\dot\phi^b,\phi^b{}_i,x^\mu\big).
+\end{equation}
+
+La clave para pasar del formalismo lagrangiano al hamiltoniano es despejar las velocidades en función de los
+momenta,
+\begin{equation}
+  \dot\phi^a=\dot\phi^a\big(\phi^b,\pi_b,\phi^b{}_i,x^\mu\big),
+  \label{eq:cap10-velocidades}
+\end{equation}
+lo que en general es posible.
+
+\begin{observacion}
+  Hay situaciones en las que no se pueden despejar las velocidades porque no todos los momenta son
+  independientes entre sí, como ocurre en las teorías de gauge. En tal caso se recurre al \emph{programa de
+  Dirac} para obtener un hamiltoniano que contiene funciones arbitrarias.
+\end{observacion}
+
+\begin{definicion}[Densidad hamiltoniana]
+  La \textbf{densidad hamiltoniana} es la transformada de Legendre de $\Lag$,
+  \begin{equation}
+    \Ham:=\pi_a\,\dot\phi^a-\Lag,
+    \label{eq:cap10-H-def}
+  \end{equation}
+  y el \textbf{hamiltoniano} es
+  \begin{equation}
+    H=\int_{\Sigma_t}\Ham\,d^{d-1}x,
+    \label{eq:cap10-H-integral}
+  \end{equation}
+  que en general es función del tiempo.
+\end{definicion}
+
+Por la transformación de Legendre, $\Ham$ es función de las variables independientes
+\begin{equation}
+  \Ham=\Ham\big(\phi^b,\pi_b,\phi^b{}_i,x^\mu\big).
+  \label{eq:cap10-H-variables}
+\end{equation}
+
+\begin{proposicionc}[Ecuaciones canónicas de campo]
+  Las ecuaciones de campo de Euler--Lagrange son equivalentes a
+  \begin{equation}
+    \begin{aligned}
+      \dot\phi^a&=\frac{\partial\Ham}{\partial\pi_a},\\
+      \dot\pi_a&=-\frac{\partial\Ham}{\partial\phi^a}+\frac{d}{dx^i}\!\left(\frac{\partial\Ham}{\partial\phi^a{}_i}\right),\\
+      \frac{\partial\Ham}{\partial x^\mu}&=-\frac{\partial\Lag}{\partial x^\mu},
+    \end{aligned}
+    \label{eq:cap10-canonicas}
+  \end{equation}
+  llamadas \textbf{ecuaciones canónicas de campo hamiltonianas}. Aquí $\partial/\partial x^\mu$ denota la
+  derivada respecto de la dependencia explícita en $x^\mu$.
+\end{proposicionc}
+\begin{proof}
+  Diferenciando (\ref{eq:cap10-H-variables}),
+  \begin{equation}
+    d\Ham=\frac{\partial\Ham}{\partial\phi^a}\,d\phi^a+\frac{\partial\Ham}{\partial\pi_a}\,d\pi_a
+      +\frac{\partial\Ham}{\partial\phi^a{}_i}\,d\phi^a{}_i+\frac{\partial\Ham}{\partial x^\mu}\,dx^\mu .
+    \label{eq:cap10-dH-1}
+  \end{equation}
+  Por otro lado, diferenciando la definición (\ref{eq:cap10-H-def}),
+  \begin{equation*}
+    d\Ham=\dot\phi^a\,d\pi_a+\pi_a\,d\dot\phi^a-\frac{\partial\Lag}{\partial\phi^a}\,d\phi^a
+      -\frac{\partial\Lag}{\partial\dot\phi^a}\,d\dot\phi^a-\frac{\partial\Lag}{\partial\phi^a{}_i}\,d\phi^a{}_i
+      -\frac{\partial\Lag}{\partial x^\mu}\,dx^\mu .
+  \end{equation*}
+  Por (\ref{eq:cap10-pi}) los términos en $d\dot\phi^a$ se cancelan, y queda
+  \begin{equation}
+    d\Ham=\dot\phi^a\,d\pi_a-\frac{\partial\Lag}{\partial\phi^a}\,d\phi^a
+      -\frac{\partial\Lag}{\partial\phi^a{}_i}\,d\phi^a{}_i-\frac{\partial\Lag}{\partial x^\mu}\,dx^\mu .
+    \label{eq:cap10-dH-2}
+  \end{equation}
+  Como $\{d\phi^b,d\pi_b,d\phi^b{}_i,dx^\mu\}$ son independientes, al comparar (\ref{eq:cap10-dH-1}) con
+  (\ref{eq:cap10-dH-2}) se obtiene
+  \begin{equation}
+    \dot\phi^a=\frac{\partial\Ham}{\partial\pi_a},\quad
+    \frac{\partial\Ham}{\partial\phi^a}=-\frac{\partial\Lag}{\partial\phi^a},\quad
+    \frac{\partial\Ham}{\partial\phi^a{}_i}=-\frac{\partial\Lag}{\partial\phi^a{}_i},\quad
+    \frac{\partial\Ham}{\partial x^\mu}=-\frac{\partial\Lag}{\partial x^\mu}.
+    \label{eq:cap10-comparacion}
+  \end{equation}
+  Falta usar las ecuaciones de Euler--Lagrange. Con $\Lt=\Lag/c$ y (\ref{eq:cap10-separacion}),
+  $\partial\Lt/\partial\phi^a{}_0=\pi_a$ y $\partial\Lt/\partial\phi^a{}_i=\frac1c\,\partial\Lag/\partial\phi^a{}_i$, de modo que
+  (\ref{eq:cap10-euler-lagrange}) se escribe
+  \begin{equation*}
+    \dot\pi_a=\frac{\partial\Lag}{\partial\phi^a}-\frac{d}{dx^i}\!\left(\frac{\partial\Lag}{\partial\phi^a{}_i}\right).
+  \end{equation*}
+  Reemplazando la segunda y tercera igualdades de (\ref{eq:cap10-comparacion}) se obtiene la segunda
+  ecuación de (\ref{eq:cap10-canonicas}); las demás ya están en (\ref{eq:cap10-comparacion}).
+\end{proof}
+
+\begin{observacion}
+  La tercera ecuación de (\ref{eq:cap10-canonicas}) dice que si la densidad lagrangiana no depende
+  explícitamente de las coordenadas $x^\mu$, entonces la densidad hamiltoniana tampoco. Además, en términos
+  del hamiltoniano $H=\int\Ham\,d^{d-1}x$ y de la derivada funcional, las dos primeras ecuaciones toman la
+  forma de Hamilton usual,
+  $\dot\phi^a=\delta H/\delta\pi_a$ y $\dot\pi_a=-\delta H/\delta\phi^a$.
+\end{observacion}
+
+\begin{ejemplo}[Campo de Klein--Gordon]
+  Partimos de la acción
+  \begin{equation}
+    S=\int_{\mathcal{M}_4}\left(-\frac12\,\eta^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi-\frac{m^2c^2}{2\hbar^2}\,\phi^2\right)d^4x
+     =\int_{-\infty}^{\infty}\!\int_{\Sigma_t}\Lag\,d^3x\,dt,
+  \end{equation}
+  con $d^4x=c\,dt\,d^3x$, de modo que la densidad lagrangiana con las unidades correctas es
+  \begin{equation}
+    \Lag=-\frac{c}{2}\left(\eta^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi+\frac{m^2c^2}{\hbar^2}\,\phi^2\right)
+        =\frac{\dot\phi^2}{2c}-\frac{c}{2}\,\partial_i\phi\,\partial_i\phi-\frac{m^2c^3}{2\hbar^2}\,\phi^2 .
+    \label{eq:cap10-L-KG-t}
+  \end{equation}
+  El campo escalar tiene un grado de libertad por punto, $\phi^a=\phi$ con $a=1$, por lo que el espacio de
+  fases tiene dos grados de libertad por punto, dados por $\{\phi,\pi\}$. La densidad de momentum es
+  \begin{equation}
+    \pi=\frac{\partial\Lag}{\partial\dot\phi}=\frac{\dot\phi}{c}.
+  \end{equation}
+  Despejando $\dot\phi=c\pi$ y calculando $\Ham=\pi\dot\phi-\Lag$,
+  \begin{equation}
+    \Ham(\phi,\partial_j\phi,\pi)=\frac{c}{2}\,\pi^2+\frac{c}{2}\,\partial_i\phi\,\partial_i\phi+\frac{m^2c^3}{2\hbar^2}\,\phi^2 .
+    \label{eq:cap10-H-KG}
+  \end{equation}
+  Como $\Lag$ no depende explícitamente de $x^\mu$, $\Ham$ tampoco, por (\ref{eq:cap10-canonicas}). Las
+  ecuaciones canónicas son
+  \begin{equation}
+    \dot\phi=c\,\pi,\qquad
+    \dot\pi=c\,\nabla^2\phi-\frac{m^2c^3}{\hbar^2}\,\phi .
+    \label{eq:cap10-canonicas-KG}
+  \end{equation}
+  Son ecuaciones de primer orden en la derivada temporal con $\phi$ y $\pi$ acopladas. Se pueden desacoplar
+  derivando una vez más respecto del tiempo:
+  \begin{equation}
+    \ddot\phi=c^2\nabla^2\phi-\frac{m^2c^4}{\hbar^2}\,\phi,\qquad
+    \ddot\pi=c^2\nabla^2\pi-\frac{m^2c^4}{\hbar^2}\,\pi .
+  \end{equation}
+  Dividiendo por $c^2$ y usando $\Box=-\frac{1}{c^2}\partial_t^2+\nabla^2$, ambas se reescriben en la forma simple
+  \begin{equation}
+    \Box\phi-\frac{m^2c^2}{\hbar^2}\,\phi=0,\qquad \Box\pi-\frac{m^2c^2}{\hbar^2}\,\pi=0,
+  \end{equation}
+  es decir, tanto $\phi$ como $\pi$ satisfacen la ecuación de Klein--Gordon.
+\end{ejemplo}

@@ -130,3 +130,23 @@
 \contentsline {section}{\numberline {9.5}Invariancia de gauge}{109}{section.9.5}%
 \contentsline {section}{\numberline {9.6}Teoría de Klein--Gordon}{111}{section.9.6}%
 \contentsline {section}{\numberline {9.7}Campo escalar de Klein--Gordon con fuente}{113}{section.9.7}%
+\contentsline {chapter}{\numberline {10}Teoría Clásica de Campos}{114}{chapter.10}%
+\contentsline {section}{\numberline {10.1}La integral variacional}{114}{section.10.1}%
+\contentsline {subsection}{\numberline {10.1.1}Espacio externo y espacio de los campos}{114}{subsection.10.1.1}%
+\contentsline {subsection}{\numberline {10.1.2}Funciones de estado e integral variacional}{116}{subsection.10.1.2}%
+\contentsline {subsection}{\numberline {10.1.3}Unidades de la densidad lagrangiana}{116}{subsection.10.1.3}%
+\contentsline {section}{\numberline {10.2}Grados de libertad}{117}{section.10.2}%
+\contentsline {section}{\numberline {10.3}La variación funcional de la acción}{118}{section.10.3}%
+\contentsline {subsection}{\numberline {10.3.1}La derivada parcial total}{119}{subsection.10.3.1}%
+\contentsline {section}{\numberline {10.4}Ecuaciones de campo (principio de Hamilton)}{120}{section.10.4}%
+\contentsline {subsection}{\numberline {10.4.1}Estructura de las ecuaciones de campo}{120}{subsection.10.4.1}%
+\contentsline {subsection}{\numberline {10.4.2}Ejemplos}{121}{subsection.10.4.2}%
+\contentsline {section}{\numberline {10.5}Unicidad de la densidad lagrangiana}{122}{section.10.5}%
+\contentsline {section}{\numberline {10.6}Invariancia de la integral variacional}{123}{section.10.6}%
+\contentsline {subsection}{\numberline {10.6.1}Transformaciones en el espacio de los campos}{123}{subsection.10.6.1}%
+\contentsline {subsection}{\numberline {10.6.2}Transformaciones generales de coordenadas}{124}{subsection.10.6.2}%
+\contentsline {subsection}{\numberline {10.6.3}Transformaciones de Lorentz}{124}{subsection.10.6.3}%
+\contentsline {section}{\numberline {10.7}Formalismo hamiltoniano}{125}{section.10.7}%
+\contentsline {subsection}{\numberline {10.7.1}La partícula libre relativista: un hamiltoniano nulo}{126}{subsection.10.7.1}%
+\contentsline {subsection}{\numberline {10.7.2}Elección de un observador inercial}{127}{subsection.10.7.2}%
+\contentsline {section}{\numberline {10.8}La densidad hamiltoniana}{128}{section.10.8}%

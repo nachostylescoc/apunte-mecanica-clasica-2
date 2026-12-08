@@ -428,6 +428,9 @@ INPUT cap8_mecanica_relativista.tex
 INPUT .\cap9_accion_covariante.tex
 INPUT .\cap9_accion_covariante.tex
 INPUT cap9_accion_covariante.tex
+INPUT .\cap10_campos.tex
+INPUT .\cap10_campos.tex
+INPUT cap10_campos.tex
 INPUT mecanica clasica 2.aux
 INPUT .\mecanica clasica 2.out
 INPUT .\mecanica clasica 2.out
